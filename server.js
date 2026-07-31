@@ -38,23 +38,29 @@ app.use((err, req, res, next) => {
 
 // MongoDB Connection
 const connectDB = async () => {
-  try {
-    // Attempt primary connection URL (from .env)
-    await mongoose.connect(process.env.MONGO_URL, { serverSelectionTimeoutMS: 3000 });
-    console.log("MongoDB Connected Successfully");
-  } catch (err) {
-    console.log("Primary MongoDB URL failed, falling back to local database...");
+  const mongoUri = process.env.MONGO_URL || process.env.MONGO_URI;
+  if (mongoUri) {
     try {
-      await mongoose.connect("mongodb://127.0.0.1:27017/gadget_ecommerce");
+      await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 });
       console.log("MongoDB Connected Successfully");
-    } catch (localErr) {
-      console.log("MongoDB not connected", localErr);
+      return;
+    } catch (err) {
+      console.error("Primary MongoDB connection failed:", err.message);
     }
+  }
+
+  // Fallback to local MongoDB if primary fails or is missing
+  try {
+    console.log("Falling back to local database...");
+    await mongoose.connect("mongodb://127.0.0.1:27017/gadget_ecommerce", { serverSelectionTimeoutMS: 5000 });
+    console.log("MongoDB Connected Successfully (Local)");
+  } catch (localErr) {
+    console.error("MongoDB Connection Error:", localErr.message);
   }
 };
 connectDB();
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server is running on port ${PORT}`);
 });
