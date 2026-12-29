@@ -219,7 +219,7 @@ async function seedDB() {
   if (mongoose.connection.readyState !== 1) {
     try {
       console.log("Connecting to local MongoDB fallback...");
-      await mongoose.connect("mongodb://127.0.0.1:27017/gadget_ecommerce", { serverSelectionTimeoutMS: 5000 });
+      await mongoose.connect("mongodb://127.0.0.1:27017/shopsphere", { serverSelectionTimeoutMS: 5000 });
       console.log("Connected to local MongoDB successfully");
     } catch (localErr) {
       console.error("Local database connection failed too:", localErr.message);

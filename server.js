@@ -23,7 +23,7 @@ app.use("/api/coupons", couponRoutes);
 
 // Base route
 app.get("/", (req, res) => {
-  res.json({ message: "E-Commerce Gadget API is running..." });
+  res.json({ message: "ShopSphere API is running..." });
 });
 
 // Error handling middleware
@@ -52,7 +52,7 @@ const connectDB = async () => {
   // Fallback to local MongoDB if primary fails or is missing
   try {
     console.log("Falling back to local database...");
-    await mongoose.connect("mongodb://127.0.0.1:27017/gadget_ecommerce", { serverSelectionTimeoutMS: 5000 });
+    await mongoose.connect("mongodb://127.0.0.1:27017/shopsphere", { serverSelectionTimeoutMS: 5000 });
     console.log("MongoDB Connected Successfully (Local)");
   } catch (localErr) {
     console.error("MongoDB Connection Error:", localErr.message);
